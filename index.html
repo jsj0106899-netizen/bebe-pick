@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>베베픽 · 오늘의 육아 체험단 모음</title>
+<meta name="description" content="육아용품 체험단·서포터즈·증정 공고를 한 곳에서. 마감 임박순으로 오늘 신청할 수 있는 공고만 모았어요.">
+<meta name="theme-color" content="#fff8f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17120f" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="베베픽 · 오늘의 육아 체험단 모음">
+<meta property="og:description" content="오늘 마감인 육아용품 체험단부터 새로 올라온 공고까지 한 번에 확인하세요.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="page">
+
+  <header class="appbar">
+    <div class="appbar__row">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <rect x="1.5" y="1.5" width="29" height="29" rx="9" fill="currentColor" opacity=".16"/>
+            <circle cx="12" cy="14" r="1.9" fill="currentColor"/>
+            <circle cx="21" cy="14" r="1.9" fill="currentColor"/>
+            <path d="M11 19.4c1.3 1.9 3 2.8 5.2 2.8 2.1 0 3.9-.9 5.1-2.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16 4.2c0-1.2 1-2.2 2.2-2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand__txt">
+          <h1 class="brand__name">베베픽</h1>
+          <span class="brand__tag">오늘의 육아 체험단</span>
+        </span>
+      </div>
+      <p class="appbar__date" id="todayLabel"></p>
+    </div>
+
+    <div class="searchbar" role="search">
+      <svg class="searchbar__icon" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+        <circle cx="8.6" cy="8.6" r="5.6" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12.8 12.8 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <input id="search" class="searchbar__input" type="search" inputmode="search" autocomplete="off"
+             placeholder="브랜드 · 제품 · 키워드로 찾기" aria-label="체험단 공고 검색">
+      <button type="button" class="searchbar__clear" id="searchClear" aria-label="검색어 지우기" hidden>
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+          <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="quick" id="quick" role="group" aria-label="빠른 필터">
+      <button type="button" class="quick__chip is-on" data-quick="all">전체 <b id="cntAll">0</b></button>
+      <button type="button" class="quick__chip" data-quick="soon">오늘마감·D-1 <b id="cntSoon">0</b></button>
+      <button type="button" class="quick__chip" data-quick="new">NEW <b id="cntNew">0</b></button>
+      <button type="button" class="quick__chip" data-quick="saved">찜 <b id="cntSaved">0</b></button>
+    </div>
+  </header>
+
+  <section class="filters" aria-label="공고 필터">
+    <div class="filter">
+      <span class="filter__label" id="ageLabel">아이 월령</span>
+      <div class="seg" id="ageFilter" role="group" aria-labelledby="ageLabel">
+        <button type="button" class="seg__item is-on" data-age="all">전체</button>
+        <button type="button" class="seg__item" data-age="preg">임신·신생아</button>
+        <button type="button" class="seg__item" data-age="infant">영아</button>
+        <button type="button" class="seg__item" data-age="toddler">유아</button>
+        <button type="button" class="seg__item" data-age="all_ages">전연령</button>
+        <button type="button" class="seg__item" data-age="elementary">초등</button>
+      </div>
+    </div>
+
+    <div class="filter">
+      <span class="filter__label" id="typeLabel">유형</span>
+      <div class="seg" id="typeFilter" role="group" aria-labelledby="typeLabel">
+        <button type="button" class="seg__item is-on" data-type="all">전체</button>
+        <button type="button" class="seg__item" data-type="체험단">체험단</button>
+        <button type="button" class="seg__item" data-type="서포터즈">서포터즈</button>
+        <button type="button" class="seg__item" data-type="증정">증정</button>
+        <button type="button" class="seg__item" data-type="키즈모델">키즈모델</button>
+      </div>
+    </div>
+
+    <div class="filter filter--sort">
+      <label class="filter__label" for="sort">정렬</label>
+      <div class="selectwrap">
+        <select id="sort" class="select">
+          <option value="deadline">마감임박순</option>
+          <option value="new">최신순</option>
+        </select>
+        <svg class="selectwrap__arrow" viewBox="0 0 12 8" width="10" height="7" fill="none" aria-hidden="true">
+          <path d="M1 1.5 6 6.5l5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <main class="main" id="main">
+    <div class="resultbar">
+      <p class="resultbar__text" id="resultText" aria-live="polite">공고를 불러오는 중…</p>
+      <button type="button" class="ghost" id="resetBtn" hidden>필터 초기화</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="empty" id="empty" hidden>
+      <span class="empty__face" aria-hidden="true">🍼</span>
+      <p class="empty__title">조건에 맞는 공고가 없어요</p>
+      <p class="empty__desc">검색어를 줄이거나 필터를 바꿔 보세요.</p>
+      <button type="button" class="btn btn--soft" id="emptyReset">전체 공고 보기</button>
+    </div>
+
+    <div class="more">
+      <button type="button" class="btn btn--more" id="moreBtn" hidden>공고 더 보기</button>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__brand">
+      <strong>베베픽</strong>
+      <span>육아하는 하루에, 쓸모 있는 공고만.</span>
+    </div>
+    <p class="foot__note" id="footNote">
+      공고의 제목·브랜드·마감일과 요약만 정리해 보여 드리고, 신청은 각 공고 원문에서 진행됩니다.
+      마감과 조건은 브랜드 사정으로 달라질 수 있으니 원문을 꼭 확인해 주세요.
+    </p>
+    <p class="foot__meta">
+      <span id="footUpdated">업데이트 —</span>
+      <span class="foot__dot">·</span>
+      <span>광고·제휴 문의: hello@bebepick.example</span>
+    </p>
+    <p class="foot__demo">프로토타입 시안 · 광고 영역은 자리 표시용 샘플입니다.</p>
+  </footer>
+
+</div>
+
+<!-- 공고 상세 시트 -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet__backdrop" data-close></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
+    <div class="sheet__grab" aria-hidden="true"><span></span></div>
+    <button type="button" class="sheet__close" data-close aria-label="상세 닫기">
+      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">
+        <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div class="sheet__body" id="sheetBody"></div>
+  </div>
+</div>
+
+<script src="data/campaigns.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
