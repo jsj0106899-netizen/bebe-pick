@@ -26,9 +26,9 @@ jobs:
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
         run: |
           if [ -n "$NAVER_CLIENT_ID" ] && [ -n "$NAVER_CLIENT_SECRET" ]; then
-            python3 scripts/collect_campaigns.py --engine naver-api --refresh
+           python3 .github/workflows/scripts/collect_campaigns.py --engine naver-api --refresh --out data
           else
-            python3 scripts/collect_campaigns.py --refresh
+           python3 .github/workflows/scripts/collect_campaigns.py --refresh --out data
           fi
 
       - name: Commit and push updated data
